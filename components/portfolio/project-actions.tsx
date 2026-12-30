@@ -7,7 +7,8 @@ import { button } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { GithubIcon } from './brand-icons'
 
-const small = 'px-3.5'
+/** On the narrowest phones three of these still fit on one row. */
+const small = 'px-3.5 max-[22.75em]:gap-1.5 max-[22.75em]:px-2.5'
 
 /** Demo and code, with a plain note where one is missing, private or slow. */
 export function ProjectLinks({

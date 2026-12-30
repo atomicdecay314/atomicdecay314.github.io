@@ -24,7 +24,7 @@ type View = (typeof views)[number]['id']
 
 /** Room for the wheel, a project's text and its buttons on one screen. In em, so it follows the
     visitor's own text size as well as the screen; without that room, everyone gets the grid. */
-const wheelFits = '(min-width: 48em) and (min-height: 20em), (min-width: 18em) and (min-height: 34em)'
+const wheelFits = '(min-width: 48em) and (min-height: 20em), (min-width: 18em) and (min-height: 38em)'
 
 function subscribeToFit(onChange: () => void) {
   const query = window.matchMedia(wheelFits)
@@ -106,7 +106,7 @@ export function Projects() {
   }
 
   const heading = (
-    <div className="mb-6 flex items-center justify-between gap-4 md:mb-8">
+    <div className="mb-3 flex items-center justify-between gap-4 md:mb-8">
       <SectionHeading id="projects-title" title="Projects" />
       {fits && <ViewSwitch view={view} onChange={changeView} />}
     </div>

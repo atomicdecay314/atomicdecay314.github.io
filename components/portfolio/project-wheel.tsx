@@ -23,6 +23,8 @@ import { ProjectCover } from './project-cover'
 const SLICES = 16
 /** How much of the previous and next card shows at the edges, as a share of the stage. */
 const SLIVER = 0.08
+/** Less on phones, where the centre card needs the room. */
+const PHONE_SLIVER = 0.06
 /** On tall windows neighbours move in to keep this gap, but never show more than PEEK of themselves. */
 const MAX_GAP = 64
 const PEEK = 0.25
@@ -364,7 +366,7 @@ export function ProjectWheel({
     if (!viewport) return
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect
-      const sliver = Math.round(height * SLIVER)
+      const sliver = Math.round(height * (window.matchMedia('(min-width: 48em)').matches ? SLIVER : PHONE_SLIVER))
       const gap = clamp(height * 0.04, 8, 28)
       // Whole-pixel slices, so no seams show when a card lies flat.
       const room = height - 2 * (sliver + gap)
@@ -397,7 +399,7 @@ export function ProjectWheel({
 
   return (
     <div ref={trackRef} style={{ height: `calc(100svh + ${last * STEP}svh)` }}>
-      <div ref={stageRef} className="sticky top-0 flex h-svh flex-col pt-24">
+      <div ref={stageRef} className="sticky top-0 flex h-svh flex-col pt-24 max-md:pt-[5.25rem]">
         {heading}
 
         <div
@@ -405,7 +407,7 @@ export function ProjectWheel({
           style={{ '--card-height': `${size.height}px`, '--card-width': `${size.width}px` } as React.CSSProperties}
           aria-label="Project wheel"
           tabIndex={0}
-          className="flex min-h-0 flex-1 flex-col gap-6 rounded-2xl md:flex-row md:items-stretch md:gap-10"
+          className="flex min-h-0 flex-1 flex-col gap-4 rounded-2xl md:flex-row md:items-stretch md:gap-10"
         >
           <div
             ref={viewportRef}
@@ -415,7 +417,8 @@ export function ProjectWheel({
               if (event.pointerType !== 'mouse' || event.button !== 0 || !metrics()?.pinned) return
               drag.current = { y: event.clientY, from: Math.round(aim.current), at: performance.now() }
             }}
-            className="relative isolate min-h-0 flex-[0_0_44%] [@media(max-height:43.75em)]:max-md:flex-[0_0_34%] cursor-pointer overflow-hidden select-none active:cursor-grabbing md:flex-[0_0_60%] lg:flex-[0_0_min(calc(100%-clamp(21.5rem,28vw,29.5rem)),max(calc((100svh-10.75rem)*1.216),calc((100svh-10.75rem)*1.344-5.6rem)))] [@media(max-height:30em)]:md:flex-[0_0_50%]"
+            // On phones the tile gets the full width, less whatever height --text (the words and buttons) needs.
+            className="relative isolate min-h-0 flex-[0_0_min(calc((100vw-2.5rem)*0.83),calc(100%-1rem-var(--text)))] [--text:17.5rem] [@media(max-height:43.75em)]:[--text:16rem] max-[22.75em]:[--text:19rem] cursor-pointer overflow-hidden select-none active:cursor-grabbing md:flex-[0_0_60%] lg:flex-[0_0_min(calc(100%-clamp(21.5rem,28vw,29.5rem)),max(calc((100svh-10.75rem)*1.216),calc((100svh-10.75rem)*1.344-5.6rem)))] [@media(max-height:30em)]:md:flex-[0_0_50%]"
           >
             <div className="absolute inset-0 [perspective:1400px]" style={{ visibility: size.width ? 'visible' : 'hidden' }}>
               <div className="absolute top-[round(50%,1px)] left-1/2 lg:left-[calc(var(--card-width)/2)] [transform-style:preserve-3d]">
@@ -557,7 +560,7 @@ function WheelPanel({
   const last = projects.length - 1
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 md:h-[max(var(--card-height),27rem)] md:max-h-full md:self-center">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 md:gap-4 md:h-[max(var(--card-height),27rem)] md:max-h-full md:self-center">
       <p aria-live="polite" className="sr-only">
         {`${project.title}, project ${active + 1} of ${projects.length}`}
       </p>

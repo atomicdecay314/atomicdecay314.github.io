@@ -135,7 +135,7 @@ function wrap(title: string, max = 26) {
 export function ProjectCover({ project, image, morph }: { project: Project; image?: string; /** Lets the picture grow into the one on the project's page. */ morph?: boolean }) {
   const picture = (
     // The same percentage on every side keeps the 8:5 shape.
-    <div className="absolute inset-[5.5%] overflow-hidden rounded-lg bg-card shadow-[0_12px_32px_-8px_rgb(0_0_0/0.5)] md:rounded-xl">
+    <div className="absolute inset-[4%] overflow-hidden rounded-lg bg-card shadow-[0_12px_32px_-8px_rgb(0_0_0/0.5)] md:inset-[5.5%] md:rounded-xl">
       {image ? <img src={image} srcSet={previewSrcSet(image)} sizes={coverSizes} alt="" draggable={false} className="size-full object-cover object-top" /> : <CoverArt project={project} />}
     </div>
   )
