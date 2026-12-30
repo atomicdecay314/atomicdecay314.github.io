@@ -30,6 +30,22 @@ function restoreInstantly() {
   restoring = setTimeout(() => style.removeProperty('scroll-behavior'), 1000)
 }
 
+/**
+ * Jumping to a section by a plain #link makes a history entry the router did not write. It ignores those,
+ * so coming Back to one from another page would change the address and nothing else. Such an entry is on
+ * the page already showing, so it gets that page's router state.
+ */
+function useRouterStateOnJumps() {
+  useEffect(() => {
+    const page = window.history.state
+    const mark = () => {
+      if (!window.history.state) window.history.replaceState(page, '')
+    }
+    window.addEventListener('hashchange', mark)
+    return () => window.removeEventListener('hashchange', mark)
+  }, [])
+}
+
 const UIContext = createContext<UIContextValue | null>(null)
 
 export function useUI() {
@@ -66,6 +82,8 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
     if (window.matchMedia('(min-width: 640px)').matches) setOverlay('resume')
     else window.location.assign(profile.resume)
   }, [])
+
+  useRouterStateOnJumps()
 
   // Tells the script in app/layout.tsx that the page is interactive.
   useEffect(() => {

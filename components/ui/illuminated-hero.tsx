@@ -42,17 +42,18 @@ export function IlluminatedHero({ id, titleId, lead, focus, rest, description, c
         <div className="illuminated-arc-bottom absolute size-full scale-[1.2] rounded-[100em]" />
       </div>
 
-      <h1 id={titleId} className="tracking-display text-[clamp(2.25rem,1.4rem+3.8vw,4.75rem)] leading-[1.08] font-semibold text-foreground">
+      {/* The vw cap only matters with enlarged text: it keeps the longest word on a phone screen. */}
+      <h1 id={titleId} className="tracking-display text-[min(clamp(2.25rem,1.4rem+3.8vw,4.75rem),14vw)] leading-[1.08] font-semibold text-foreground">
         {/* Raised above the lit words, whose glow ends in dark falloff layers. */}
         <span className="relative z-10 block">{lead} </span>
-        <span className="illuminated-text relative mx-auto block w-fit whitespace-nowrap" data-text={focus}>
+        <span className="illuminated-text relative mx-auto block w-fit text-balance" data-text={focus}>
           {focus}
         </span>{' '}
         <span className="relative z-10 block text-balance">{rest}</span>
       </h1>
 
       {/* The soft patch keeps background particles out of the small text. */}
-      <div className="relative mt-7 flex flex-col items-center before:absolute before:-inset-x-2 before:-inset-y-1 before:-z-10 before:rounded-[3rem] before:bg-background/90 before:blur-xl md:before:-inset-x-6">
+      <div className="relative mt-7 flex flex-col items-center before:absolute before:-inset-x-2 before:-inset-y-1 before:-z-10 before:rounded-[3rem] before:bg-background/90 before:blur-xl forced-colors:before:hidden md:before:-inset-x-6">
         <p className="max-w-[56ch] text-base leading-relaxed text-pretty text-[#bdc2c9] md:text-lg">{description}</p>
         {children}
       </div>

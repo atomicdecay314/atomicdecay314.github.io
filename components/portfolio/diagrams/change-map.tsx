@@ -58,7 +58,7 @@ export function ChangeMapDiagram() {
   return (
     <DiagramFrame caption="The simulated test scene, redrawn at low resolution. The hectares are the net change reported by the full-size run.">
       <div className="p-4 md:p-6">
-        <div className="grid grid-cols-3 gap-3 md:gap-4">
+        <div className="grid grid-cols-3 gap-3 max-[18em]:grid-cols-2 md:gap-4">
           {(['from', 'to'] as const).map((date) => (
             <Map key={date} label={date === 'from' ? 'July 2022' : 'July 2023'}>
               {classes.map((c) => (
@@ -74,9 +74,9 @@ export function ChangeMapDiagram() {
 
         <dl className="mt-6 flex flex-col gap-2.5 text-xs md:text-sm">
           {classes.map((c, i) => (
-            <div key={c.id} className="grid grid-cols-[5rem_1fr_4.25rem] items-center gap-3">
+            <div key={c.id} className="grid grid-cols-[5rem_1fr_4.25rem] items-center gap-3 max-[18em]:grid-cols-[1fr_auto] max-[18em]:gap-y-1.5">
               <dt className="text-muted-foreground">{c.label}</dt>
-              <dd className="relative h-3">
+              <dd className="relative h-3 max-[18em]:order-last max-[18em]:col-span-2">
                 <span className="absolute inset-y-[-3px] left-[65%] w-px bg-input" />
                 <span
                   className="change-bar absolute inset-y-0 rounded-[2px]"

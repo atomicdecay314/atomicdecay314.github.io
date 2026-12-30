@@ -54,7 +54,7 @@ export function SiteNav({ home }: { home?: boolean }) {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-3 md:top-4">
       <nav aria-label="Primary" className="glass pointer-events-auto relative flex w-full max-w-3xl items-center justify-between gap-3 rounded-full p-1.5 pl-5">
-        <SectionLink home={home} id="top" className="flex min-h-11 items-center font-medium tracking-tight text-foreground md:min-h-9">
+        <SectionLink home={home} id="top" className="flex min-h-11 items-center leading-tight font-medium tracking-tight text-foreground md:min-h-9">
           {profile.name}
         </SectionLink>
 
@@ -133,10 +133,10 @@ function PhoneMenu({ home }: { home?: boolean }) {
     <details ref={ref} className="md:hidden">
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full bg-foreground/10 px-4 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
         <Menu className="size-4" aria-hidden="true" />
-        Menu
+        <span className="max-[18em]:sr-only">Menu</span>
       </summary>
       <ul
-        className="absolute inset-x-0 top-full mt-2 rounded-2xl border border-input bg-popover p-2 shadow-[0_24px_60px_-12px_rgb(0_0_0/0.8)]"
+        className="absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-2xl border border-input bg-popover p-2 shadow-[0_24px_60px_-12px_rgb(0_0_0/0.8)]"
         onClick={() => {
           if (ref.current) ref.current.open = false
         }}

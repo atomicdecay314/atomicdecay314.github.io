@@ -109,7 +109,7 @@ function TimelineItem({
           {entry.org}, {entry.meta}
         </p>
 
-        <ul className="flex max-w-[56ch] list-disc flex-col gap-2 pl-4 text-base leading-relaxed text-pretty text-muted-foreground marker:text-muted-foreground/50">
+        <ul className="flex max-w-[56ch] list-disc max-[18em]:hyphens-auto max-[18em]:break-words flex-col gap-2 pl-4 text-base leading-relaxed text-pretty text-muted-foreground marker:text-muted-foreground/50">
           {entry.points.map((p) => (
             <li key={p}>{p}</li>
           ))}

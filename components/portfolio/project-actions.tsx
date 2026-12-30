@@ -9,16 +9,6 @@ import { GithubIcon } from './brand-icons'
 
 const small = 'px-3.5'
 
-export function ProjectTags({ project, limit }: { project: Project; limit?: number }) {
-  return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground" aria-label="Built with">
-      {project.tags.slice(0, limit).map((tag) => (
-        <li key={tag}>{tag}</li>
-      ))}
-    </ul>
-  )
-}
-
 /** Demo and code, with a plain note where one is missing, private or slow. */
 export function ProjectLinks({
   project,

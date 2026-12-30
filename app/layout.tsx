@@ -1,11 +1,10 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist } from 'next/font/google'
 import { projects, siteUrl } from '@/lib/site'
 import './globals.css'
 
 const _geistSans = Geist({ subsets: ['latin'] })
-const _geistMono = Geist_Mono({ subsets: ['latin'] })
 
 const title = 'Akshay Chitre | Full-stack AI apps'
 const description =
@@ -20,13 +19,13 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description },
   authors: [{ name: 'Akshay Chitre' }],
   keywords: ['Akshay Chitre', 'AI Engineer', 'Software Engineer', 'Full-stack', 'FastAPI', 'MediTrace', 'Apex Dental Scheduler', 'Portfolio'],
+  // Made from public/retro.png, on a light tile so it shows on dark and light browser tabs.
   icons: {
     icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/retro-icon-32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/retro-icon-192.png', type: 'image/png', sizes: '192x192' },
     ],
-    apple: '/apple-icon.png',
+    apple: '/retro-apple-icon.png',
   },
 }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { motion } from 'framer-motion'
 import { GalleryVertical, LayoutGrid } from 'lucide-react'
 import Link from 'next/link'
@@ -22,8 +22,40 @@ const views = [
 
 type View = (typeof views)[number]['id']
 
+/** Room for the wheel, a project's text and its buttons on one screen. In em, so it follows the
+    visitor's own text size as well as the screen; without that room, everyone gets the grid. */
+const wheelFits = '(min-width: 48em) and (min-height: 20em), (min-width: 18em) and (min-height: 34em)'
+
+function subscribeToFit(onChange: () => void) {
+  const query = window.matchMedia(wheelFits)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+const readFit = () => window.matchMedia(wheelFits).matches
+
+/** The two layouts differ greatly in height, so after a swap go back to where the visitor was:
+    a card on the wheel, the top of the grid, or one project in the grid.
+    Two frames, because the wheel re-centres itself once it has been measured. */
+function placeAt(place: View | 'project', index: number) {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const section = document.getElementById('projects')
+      if (!section) return
+      if (place === 'project') {
+        document.getElementById(ordered[index].id)?.scrollIntoView({ block: 'start', behavior: 'instant' })
+        return
+      }
+      const top = section.getBoundingClientRect().top + window.scrollY
+      const step = (section.offsetHeight - window.innerHeight) / (ordered.length - 1)
+      window.scrollTo({ top: place === 'wheel' ? top + index * step : top - 24, behavior: 'instant' })
+    }),
+  )
+}
+
 export function Projects() {
-  const [view, setView] = useState<View>(rememberedView)
+  const [chosen, setChosen] = useState<View>(rememberedView)
+  const fits = useSyncExternalStore(subscribeToFit, readFit, () => true)
+  const view = fits ? chosen : 'grid'
   const [hydrated, setHydrated] = useState(false)
   useEffect(() => setHydrated(true), [])
   /** Remembered across view changes. */
@@ -36,7 +68,7 @@ export function Projects() {
   }, [])
   // The wheel finds its own way back. The grid only needs help when the browser has not already restored the place.
   useEffect(() => {
-    if (returning === null || rememberedView() !== 'grid') return
+    if (returning === null || (rememberedView() !== 'grid' && readFit())) return
     const timer = setTimeout(() => {
       const item = document.getElementById(ordered[returning].id)
       const top = item?.getBoundingClientRect().top ?? 0
@@ -48,28 +80,35 @@ export function Projects() {
     active.current = index
   }, [])
 
+  /** Whether the projects fill the middle of the screen, kept up to date for the effect below. */
+  const reading = useRef(false)
+  useEffect(() => {
+    const section = document.getElementById('projects')
+    if (!section) return
+    const observer = new IntersectionObserver(([entry]) => (reading.current = entry.isIntersecting), { rootMargin: '-50% 0px' })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+  // Turning a small phone can swap the layout by itself. Stay on the same project.
+  const fitted = useRef(fits)
+  useLayoutEffect(() => {
+    if (fitted.current === fits) return
+    fitted.current = fits
+    if (reading.current && chosen === 'wheel') placeAt(fits ? 'wheel' : 'project', active.current)
+  }, [fits, chosen])
+
   function changeView(next: View) {
     if (next === view) return
     const index = active.current
-    setView(next)
+    setChosen(next)
     rememberView(next)
-    // The two layouts differ greatly in height, so go back to the project that was showing.
-    // Two frames, because the wheel re-centres itself once it has been measured.
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        const section = document.getElementById('projects')
-        if (!section) return
-        const top = section.getBoundingClientRect().top + window.scrollY
-        const step = (section.offsetHeight - window.innerHeight) / (ordered.length - 1)
-        window.scrollTo({ top: next === 'wheel' ? top + index * step : top - 24, behavior: 'instant' })
-      }),
-    )
+    placeAt(next, index)
   }
 
   const heading = (
     <div className="mb-6 flex items-center justify-between gap-4 md:mb-8">
       <SectionHeading id="projects-title" title="Projects" />
-      <ViewSwitch view={view} onChange={changeView} />
+      {fits && <ViewSwitch view={view} onChange={changeView} />}
     </div>
   )
 
@@ -179,7 +218,7 @@ function ViewSwitch({ view, onChange }: { view: View; onChange: (view: View) => 
             />
           )}
           <Icon className="size-3.5" aria-hidden="true" />
-          <span className="max-[340px]:sr-only">{label}</span>
+          <span className="max-[21.25em]:sr-only">{label}</span>
         </button>
       ))}
     </div>

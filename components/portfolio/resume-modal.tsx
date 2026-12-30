@@ -9,7 +9,7 @@ import { Overlay } from './overlay'
 export function ResumeModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <Overlay open={open} onClose={onClose} label="Resume preview" className="flex h-[92vh] max-w-4xl flex-col overflow-hidden">
-      <header className="flex items-center justify-between gap-3 border-b border-hairline py-2 pr-2 pl-5">
+      <div className="flex items-center justify-between gap-3 border-b border-hairline py-2 pr-2 pl-5">
         <h2 className="truncate text-base font-medium text-foreground">Resume</h2>
         <div className="flex items-center gap-2">
           <a href={profile.resume} target="_blank" rel="noopener noreferrer" className={cn(button.secondary, 'px-4')}>
@@ -29,7 +29,7 @@ export function ResumeModal({ open, onClose }: { open: boolean; onClose: () => v
             <X className="size-5" aria-hidden="true" />
           </button>
         </div>
-      </header>
+      </div>
       {/* An image rather than an embedded PDF viewer, which swallows Escape and shrinks the page.
           After changing the PDF, run `pnpm resume-preview`. */}
       <div tabIndex={0} role="group" aria-label="Resume page" className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-white -outline-offset-2">

@@ -415,7 +415,7 @@ export function ProjectWheel({
               if (event.pointerType !== 'mouse' || event.button !== 0 || !metrics()?.pinned) return
               drag.current = { y: event.clientY, from: Math.round(aim.current), at: performance.now() }
             }}
-            className="relative isolate min-h-0 flex-[0_0_44%] [@media(max-height:700px)]:max-md:flex-[0_0_34%] cursor-pointer overflow-hidden select-none active:cursor-grabbing md:flex-[0_0_60%] lg:flex-[0_0_min(calc(100%-clamp(21.5rem,28vw,29.5rem)),max(calc((100svh-10.75rem)*1.216),calc((100svh-10.75rem)*1.344-5.6rem)))] [@media(max-height:480px)]:md:flex-[0_0_50%]"
+            className="relative isolate min-h-0 flex-[0_0_44%] [@media(max-height:43.75em)]:max-md:flex-[0_0_34%] cursor-pointer overflow-hidden select-none active:cursor-grabbing md:flex-[0_0_60%] lg:flex-[0_0_min(calc(100%-clamp(21.5rem,28vw,29.5rem)),max(calc((100svh-10.75rem)*1.216),calc((100svh-10.75rem)*1.344-5.6rem)))] [@media(max-height:30em)]:md:flex-[0_0_50%]"
           >
             <div className="absolute inset-0 [perspective:1400px]" style={{ visibility: size.width ? 'visible' : 'hidden' }}>
               <div className="absolute top-[round(50%,1px)] left-1/2 lg:left-[calc(var(--card-width)/2)] [transform-style:preserve-3d]">
@@ -562,7 +562,7 @@ function WheelPanel({
         {`${project.title}, project ${active + 1} of ${projects.length}`}
       </p>
       {/* Balances the pager, so the text sits level with the middle of the card. */}
-      <div aria-hidden="true" className="hidden h-11 shrink-0 md:block [@media(max-height:480px)]:hidden" />
+      <div aria-hidden="true" className="hidden h-11 shrink-0 md:block [@media(max-height:30em)]:hidden" />
       <div className="flex min-h-0 flex-1 flex-col md:justify-center">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -573,10 +573,10 @@ function WheelPanel({
             transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
             className="flex max-w-[30rem] flex-col gap-4"
           >
-            <h3 className="tracking-display text-2xl font-medium text-balance text-foreground md:text-3xl [@media(max-height:480px)]:sr-only">{project.title}</h3>
-            <p className="text-base leading-relaxed text-pretty text-muted-foreground max-md:text-sm [@media(max-height:480px)]:text-sm">{project.tagline ?? project.description}</p>
+            <h3 className="tracking-display text-2xl font-medium text-balance text-foreground md:text-3xl [@media(max-height:30em)]:sr-only">{project.title}</h3>
+            <p className="text-base leading-relaxed text-pretty text-muted-foreground max-md:text-sm [@media(max-height:30em)]:text-sm">{project.tagline ?? project.description}</p>
             {/* On short screens the note is left to Details, so the pager stays in view. */}
-            <ProjectActions project={project} onOpen={() => onOpen(project)} noteClassName="[@media(max-height:700px)]:max-md:hidden [@media(max-height:480px)]:hidden" />
+            <ProjectActions project={project} onOpen={() => onOpen(project)} noteClassName="[@media(max-height:43.75em)]:max-md:hidden [@media(max-height:30em)]:hidden" />
           </motion.div>
         </AnimatePresence>
       </div>

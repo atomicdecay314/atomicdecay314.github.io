@@ -50,7 +50,7 @@ export function LapGroupsDiagram() {
 
         <div className="mt-6 border-t border-border pt-5">
           <p className="mb-3 text-xs text-muted-foreground md:text-sm">Finishing group</p>
-          <ol className="grid grid-cols-5 gap-1.5 text-center text-xs leading-tight md:gap-2 md:text-sm">
+          <ol className="grid grid-cols-5 gap-1.5 max-[18em]:grid-cols-3 text-center text-xs leading-tight md:gap-2 md:text-sm">
             {groups.map((g, i) => (
               <li key={g} className="relative overflow-hidden rounded-md bg-block px-1 py-3 text-muted-foreground">
                 {g}

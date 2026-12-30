@@ -9,7 +9,7 @@ type OverlayProps = {
   open: boolean
   onClose: () => void
   label: string
-  variant?: 'center' | 'top' | 'drawer'
+  variant?: 'center' | 'top'
   className?: string
   children: React.ReactNode
 }
@@ -17,7 +17,6 @@ type OverlayProps = {
 const panelMotion = {
   center: { initial: { opacity: 0, scale: 0.97, y: 8 }, animate: { opacity: 1, scale: 1, y: 0 }, exit: { opacity: 0, scale: 0.97, y: 8 } },
   top: { initial: { opacity: 0, scale: 0.98, y: -8 }, animate: { opacity: 1, scale: 1, y: 0 }, exit: { opacity: 0, scale: 0.98, y: -8 } },
-  drawer: { initial: { x: '100%' }, animate: { x: 0 }, exit: { x: '100%' } },
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
@@ -80,7 +79,6 @@ export function Overlay({ open, onClose, label, variant = 'center', className, c
             'fixed inset-0 z-50 flex',
             variant === 'center' && 'items-center justify-center p-4',
             variant === 'top' && 'items-start justify-center px-4 pt-[12vh]',
-            variant === 'drawer' && 'justify-end',
           )}
         >
           <motion.div
@@ -101,8 +99,7 @@ export function Overlay({ open, onClose, label, variant = 'center', className, c
             {...panelMotion[variant]}
             transition={spring}
             className={cn(
-              'glass-overlay relative outline-none',
-              variant === 'drawer' ? 'm-2 h-[calc(100%-1rem)] w-full max-w-2xl rounded-2xl' : 'w-full rounded-2xl',
+              'glass-overlay relative w-full rounded-2xl outline-none',
               className,
             )}
           >
