@@ -1,0 +1,331 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Scripting is off, or the site's scripts failed to load (flagged in app/layout.tsx). */
+@custom-variant no-js {
+  @media (scripting: none) {
+    @slot;
+  }
+  html[data-no-js] & {
+    @slot;
+  }
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-signal: var(--signal);
+  --color-block: var(--block);
+  --color-hairline: var(--hairline);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0a0a0c;
+  --foreground: #f5f5f7;
+  --card: #0f0f12;
+  --card-foreground: #f5f5f7;
+  --popover: #0f0f12;
+  --popover-foreground: #f5f5f7;
+  --primary: #f5f5f7;
+  --primary-foreground: #0a0a0c;
+  --secondary: #15151a;
+  --secondary-foreground: #f5f5f7;
+  --muted: #15151a;
+  --muted-foreground: #a1a1aa;
+  --accent: #15151a;
+  --accent-foreground: #f5f5f7;
+  --glass-tint: #ffffff;
+  --glass-deep: #121216;
+  --hairline: color-mix(in oklab, var(--glass-tint) 8%, transparent);
+  --destructive: #f87171;
+  --border: #1f1f23;
+  --input: #34343c;
+  --ring: #22d3ee;
+  --signal: #22d3ee;
+  --block: #26262e;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scrollbar-color: var(--input) var(--background);
+    caret-color: var(--signal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    /* The page colour is on <html>, so the fixed background canvas can sit between them. */
+    @apply text-foreground font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  /* A halo in the page colour, so background particles never read as punctuation. */
+  main :is(p, li, dt, dd) {
+    text-shadow:
+      0 0 3px var(--background),
+      0 0 6px var(--background),
+      0 0 10px var(--background);
+  }
+  /* Not needed where the text already sits on something solid. */
+  main :is(a, button, a p),
+  main [data-solid] :is(p, li, dt, dd),
+  #contact :is(p, li) {
+    text-shadow: none;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--signal) 30%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.flow-line {
+  stroke-dasharray: 4 4;
+  animation: flow-dash 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line {
+    animation: none;
+  }
+}
+
+/* Floating navigation. Solid, because blurring the moving background every frame is costly. */
+@utility glass {
+  isolation: isolate;
+  background-color: var(--glass-deep);
+  border: 1px solid var(--hairline);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in oklab, var(--glass-tint) 14%, transparent),
+    inset 1px 0 0 0 color-mix(in oklab, var(--glass-tint) 6%, transparent),
+    0 8px 32px -12px rgb(0 0 0 / 0.55);
+}
+
+@utility glass-overlay {
+  background-color: var(--popover);
+  border: 1px solid var(--hairline);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in oklab, var(--glass-tint) 10%, transparent),
+    0 24px 80px -16px rgb(0 0 0 / 0.7);
+}
+
+@utility tracking-display {
+  letter-spacing: -0.035em;
+}
+
+/* Project diagrams (components/portfolio/diagrams). The finished state is the default, so they are
+   complete without animation, without JavaScript and under reduced motion. */
+.booking-mark {
+  padding: 0.1em 0.25em;
+  white-space: nowrap;
+  border-radius: 0.2em;
+  color: inherit;
+  background: linear-gradient(color-mix(in oklab, var(--signal) 24%, transparent) 0 0) no-repeat 0 0 / 100% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .booking-mark {
+    animation: booking-mark 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(500ms + var(--i) * 260ms);
+  }
+  .booking-gap {
+    animation: booking-gap 1100ms ease-out 1500ms backwards;
+  }
+  .booking-new {
+    animation: booking-new 700ms cubic-bezier(0.16, 1, 0.3, 1) 2300ms backwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .conflict-line {
+    animation: draw-down 600ms cubic-bezier(0.16, 1, 0.3, 1) 1300ms backwards;
+  }
+  .conflict-flag {
+    animation: conflict-flag 700ms cubic-bezier(0.16, 1, 0.3, 1) 1750ms backwards;
+  }
+  .conflict-dot {
+    animation: conflict-dot 900ms cubic-bezier(0.16, 1, 0.3, 1) 2300ms backwards;
+  }
+  .change-scan {
+    animation: booking-new 1400ms cubic-bezier(0.65, 0, 0.35, 1) 500ms backwards;
+  }
+  .change-bar {
+    animation: change-bar 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(1700ms + var(--i) * 90ms);
+  }
+  .price-path {
+    animation: draw-right 1400ms cubic-bezier(0.33, 0, 0.3, 1) backwards;
+    animation-delay: calc(300ms + var(--i) * 30ms);
+  }
+  .price-average {
+    animation: draw-right 1800ms cubic-bezier(0.33, 0, 0.3, 1) 1700ms backwards;
+  }
+  .lap-actual {
+    animation: draw-right 1500ms linear 400ms backwards;
+  }
+  .lap-gap {
+    animation: draw-down 300ms ease-out backwards;
+    animation-delay: calc(500ms + var(--i) * 70ms);
+  }
+  .lap-pick {
+    animation: booking-new 700ms cubic-bezier(0.16, 1, 0.3, 1) 2400ms backwards;
+  }
+}
+
+/* Held at the first frame until on screen (diagrams/frame.tsx). */
+[data-diagram='waiting'] * {
+  animation-play-state: paused !important;
+}
+html[data-no-js] [data-diagram] * {
+  animation: none !important;
+}
+@media (scripting: none), print {
+  [data-diagram] * {
+    animation: none !important;
+  }
+}
+
+/* Clipped rather than dashed: dash lengths are unreliable on stretched, non-scaling strokes.
+   The overshoot leaves room for the stroke outside the path's own box. */
+@keyframes draw-right {
+  from { clip-path: inset(-10px 100% -10px -10px); }
+  to { clip-path: inset(-10px); }
+}
+@keyframes draw-down {
+  from { clip-path: inset(-10px -10px 100% -10px); }
+  to { clip-path: inset(-10px); }
+}
+@keyframes conflict-flag {
+  from { clip-path: inset(0 50% 0 50% round 0.75rem); }
+  to { clip-path: inset(0 round 0.75rem); }
+}
+@keyframes conflict-dot {
+  from { background-color: var(--muted-foreground); box-shadow: 0 0 0 0 var(--signal); }
+  to { box-shadow: 0 0 0 0.9rem transparent; }
+}
+@keyframes change-bar {
+  from { transform: scaleX(0); }
+}
+
+/* A project's picture growing from the wheel, or the "next" link, into its page. */
+::view-transition-group(.cover) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(.cover),
+::view-transition-new(.cover) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes booking-mark {
+  from { background-size: 0% 100%; }
+}
+@keyframes booking-gap {
+  from { opacity: 0; }
+}
+@keyframes booking-new {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Illuminated hero (components/ui/illuminated-hero.tsx). As with the booking diagram,
+   the finished state is the default and motion only leads up to it. */
+.illuminated-arc-top,
+.illuminated-arc-bottom {
+  opacity: 0.8;
+}
+.illuminated-arc-top {
+  translate: 0 -96%;
+  box-shadow:
+    inset 0 -0.08em 0.12em rgb(200 246 255 / 0.55),
+    inset 0 -1.2em 2.4em -1em rgb(34 211 238 / 0.5),
+    inset 0 -5em 7em -4em rgb(14 140 170 / 0.35);
+}
+.illuminated-arc-bottom {
+  translate: 0 100%;
+  box-shadow:
+    inset 0 0.08em 0.12em rgb(200 246 255 / 0.55),
+    inset 0 1.2em 2.4em -1em rgb(34 211 238 / 0.5),
+    inset 0 5em 7em -4em rgb(14 140 170 / 0.35);
+}
+.illuminated-text {
+  filter: url(#illuminated-glow);
+}
+.illuminated-text::before {
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background: linear-gradient(0deg, #dfe5ee 0%, #f4feff 50%);
+  background-clip: text;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .illuminated-arc-top { animation: illuminated-arc-top 1s ease-in-out backwards; }
+  .illuminated-arc-bottom { animation: illuminated-arc-bottom 1s ease-in-out backwards; }
+  .illuminated-text::before { animation: illuminated-text 1s ease-out backwards; }
+}
+
+@keyframes illuminated-arc-top {
+  from { translate: 0 -102%; opacity: 0.3; }
+}
+@keyframes illuminated-arc-bottom {
+  from { translate: 0 106%; opacity: 0.3; }
+}
+@keyframes illuminated-text {
+  from, 24% { opacity: 0; }
+}

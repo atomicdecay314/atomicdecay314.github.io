@@ -1,0 +1,219 @@
+{
+  "projects": [
+    {
+      "id": "meditrace",
+      "title": "MediTrace",
+      "category": "Healthcare AI",
+      "year": 2026,
+      "status": "Prototype",
+      "featured": true,
+      "tagline": "Turns a patient interview and a pile of old paperwork into one medical timeline a doctor can review.",
+      "description": "MediTrace interviews a patient by voice or text, reads typed PDFs and photos of handwritten prescriptions, and combines everything into one timeline. Each event keeps the exact source text it came from, and when sources disagree on a dose or date, the conflict is flagged for the doctor to settle.",
+      "problem": "Before a consultation, a patient's history is spread across memory, discharge summaries and hard-to-read prescriptions, and those sources often disagree.",
+      "role": "Built individually during an internship, with regular reviews from a co-founder.",
+      "internship": {
+        "company": "Quandle Labs Limited (Choppr)",
+        "position": "AI/ML Engineer Intern",
+        "period": "May to July 2026"
+      },
+      "features": [
+        "Interviews patients by voice or text across seven medical history topics",
+        "Reads typed PDFs, scans and photos of handwritten prescriptions",
+        "Keeps the exact source text behind every event",
+        "Flags conflicting doses, values and dates for a doctor to resolve",
+        "Writes a clinical summary with every claim cited to its source"
+      ],
+      "howItWorks": [
+        "Interview the patient and upload documents",
+        "Extract structured events with dates and confidence scores",
+        "Group matching events with ordinary code, then merge each group with Gemini",
+        "Flag conflicts and show the timeline for review"
+      ],
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "SQLite",
+        "Pydantic",
+        "Gemini 2.5 Flash",
+        "Groq Whisper",
+        "pdfplumber",
+        "JavaScript"
+      ],
+      "stats": [
+        {
+          "value": "7",
+          "label": "interview topics covered"
+        },
+        {
+          "value": "43",
+          "label": "automated tests for date handling"
+        }
+      ],
+      "links": {
+        "live": null,
+        "github": "https://github.com/atomicdecay314/MediTrace"
+      },
+      "access": "The deployed app is private, so there is no public demo.",
+      "screenshots": [
+        {
+          "src": "/projects/meditrace-1.png",
+          "alt": "MediTrace with uploaded documents, a patient interview and a medical timeline",
+          "caption": "Documents, interview and timeline side by side",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "src": "/projects/meditrace-2.png",
+          "alt": "MediTrace pop-up showing the handwritten prescription text behind a metformin entry",
+          "caption": "Every event links back to its source text",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "src": "/projects/meditrace-3.png",
+          "alt": "MediTrace in its dark theme",
+          "caption": "Dark theme",
+          "width": 1920,
+          "height": 1200
+        }
+      ],
+      "note": "The deployed app is private, so there is no public demo. Not a medical device. Screenshots use made-up patient data."
+    },
+    {
+      "id": "apex-dental-scheduler",
+      "title": "Apex Dental Scheduler",
+      "category": "Scheduling and AI",
+      "year": 2026,
+      "status": "Live",
+      "featured": true,
+      "tagline": "A receptionist types a booking in plain language, and the system finds the right doctor, room and time.",
+      "description": "Apex is a chat-based booking assistant for dental clinics. Gemini reads the request, and ordinary code decides availability by checking doctors, rooms, working hours, leave and cleanup time. New bookings are placed to fill gaps in the day.",
+      "problem": "Every dental booking needs a qualified doctor, an equipped room, the right duration and cleanup time. Receptionists usually work all of that out by hand.",
+      "role": "Built individually during an internship, with regular reviews from a co-founder.",
+      "internship": {
+        "company": "Quandle Labs Limited (Choppr)",
+        "position": "AI/ML Engineer Intern",
+        "period": "May to July 2026"
+      },
+      "features": [
+        "Books, reschedules and cancels appointments through chat",
+        "Asks for confirmation before saving a booking",
+        "Scores open slots so new bookings fill gaps in the day",
+        "Handles waitlists, doctor leave, room maintenance and early finishes",
+        "Includes an admin panel for procedures, working hours and rooms"
+      ],
+      "howItWorks": [
+        "The receptionist types a request",
+        "Gemini extracts the procedure, patient, date and time",
+        "The scheduler checks every rule and scores the open slots",
+        "The receptionist confirms, and the booking appears on the timetable"
+      ],
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "SQLite",
+        "Pydantic",
+        "Gemini 2.5 Flash Lite",
+        "Tailwind CSS",
+        "Render"
+      ],
+      "stats": [
+        {
+          "value": "8",
+          "label": "dental procedures supported"
+        },
+        {
+          "value": "22",
+          "label": "automated scheduling checks"
+        }
+      ],
+      "links": {
+        "live": "https://dental-scheduler-gcpa.onrender.com",
+        "github": "https://github.com/atomicdecay314/Dental_Scheduler"
+      },
+      "access": "The demo sleeps when idle. The first load can take a minute or two.",
+      "screenshots": [
+        {
+          "src": "/projects/dental-1.png",
+          "alt": "Apex Dental chat assistant beside a daily timetable for three doctors",
+          "caption": "Chat assistant and daily timetable",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "src": "/projects/dental-2.png",
+          "alt": "Apex Dental admin panel listing procedures, durations and buffers",
+          "caption": "Admin panel for procedures and durations",
+          "width": 1920,
+          "height": 1200
+        }
+      ],
+      "note": "The live demo sleeps when idle, so the first load can take a minute or two. Screenshots use sample bookings."
+    },
+    {
+      "id": "land-cover-change-detector",
+      "title": "Land Cover Change Detector",
+      "category": "Machine Learning",
+      "year": null,
+      "status": null,
+      "featured": true,
+      "tagline": "Classifies land cover at two dates and maps what changed, tested on simulated satellite data.",
+      "description": "The detector takes multispectral satellite images of the same area at two dates and classifies every pixel into one of five land cover classes with a Random Forest. It then compares the two maps to show what changed and how many hectares were affected. In a simulated deforestation scenario, it detected the forest loss and the new bare soil.",
+      "problem": "Changes such as deforestation are hard to measure by eye. Classifying both dates puts a number on what changed.",
+      "role": null,
+      "internship": null,
+      "features": [
+        "Classifies every pixel into one of five land cover classes",
+        "Uses spectral indices for vegetation, water, burned areas and bare soil",
+        "Shows which class changed into which with a transition matrix",
+        "Converts changed pixels into hectares"
+      ],
+      "howItWorks": [
+        "Generate two simulated Sentinel-2 scenes",
+        "Calculate spectral indices such as NDVI and NDWI",
+        "Classify each pixel with a Random Forest",
+        "Compare the two maps and measure the change"
+      ],
+      "techStack": [
+        "Python",
+        "scikit-learn",
+        "Random Forest",
+        "NumPy"
+      ],
+      "stats": [
+        {
+          "value": "5",
+          "label": "land cover classes"
+        },
+        {
+          "value": "2",
+          "label": "dates compared"
+        }
+      ],
+      "links": {
+        "live": null,
+        "github": null
+      },
+      "access": "There is no public code link for this one.",
+      "screenshots": [
+        {
+          "src": "/projects/land-cover-1.png",
+          "alt": "Two classified maps of the same synthetic scene, July 2022 and July 2023. In the second, large blocks of forest have become bare soil and farmland, and the town has grown.",
+          "caption": "The classified maps for both dates. The scene is synthetic, and 27.2% of it changed.",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "src": "/projects/land-cover-2.png",
+          "alt": "The full change report: both classified maps, a change map that is mostly forest loss, and a bar chart of net change in hectares for each land cover class.",
+          "caption": "The full report. Forest shrank by 163 hectares, while bare soil grew by 88 and farmland by 68.",
+          "width": 1600,
+          "height": 1850
+        }
+      ],
+      "note": "The results shown come from a synthetic test scene with simulated Sentinel-2 bands, not real satellite images."
+    }
+  ]
+}
