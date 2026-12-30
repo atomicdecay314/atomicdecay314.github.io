@@ -16,6 +16,12 @@ const SWIRL = 0.7
 const RETURN = 0.0005
 /** The vortex fades once the pointer has rested this long, so it does not churn behind text being read. */
 const REST_MS = 900
+/** How long the field keeps moving after the page opens or the pointer last moved, including the slow-down.
+    Under five seconds (WCAG 2.2.2), and long enough for swirled shards to drift back. */
+const AWAKE_MS = 4500
+const SLOWING_MS = 2000
+/** Still frames drawn before stopping, so the trails finish fading. */
+const FADE_MS = 400
 /** Physics runs at 60 steps a second whatever the screen's refresh rate. */
 const STEP_MS = 1000 / 60
 
@@ -59,8 +65,9 @@ function createParticle(width: number, height: number): Particle {
 }
 
 /**
- * Fixed field of drifting shards that swirl around the pointer. It sits behind the
- * page, ignores input, pauses in hidden tabs and is a still image under reduced motion.
+ * Fixed field of shards that drift as the page opens, then settle, and wake to swirl around the
+ * pointer. Nothing runs while it is still. It sits behind the page, ignores input, pauses in
+ * hidden tabs and is a still image under reduced motion.
  */
 export function AsmrBackground({ brightWithin, className }: { /** Id of the section where it shows at full strength; elsewhere it dims. */ brightWithin?: string; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -78,10 +85,16 @@ export function AsmrBackground({ brightWithin, className }: { /** Id of the sect
     let frame = 0
     let previous = 0
     let owed = 0
+    let awakeUntil = performance.now() + AWAKE_MS
+    /** 1 is full speed and 0 is still. */
+    let pace = 1
 
     function step(now: number) {
       const wanted = now - pointer.movedAt < REST_MS ? 1 : 0
       pointer.strength += (wanted - pointer.strength) * 0.05
+      // Picks up quickly, and eases down along a smooth curve.
+      const left = Math.min(Math.max((awakeUntil - now) / SLOWING_MS, 0), 1)
+      pace = Math.min(left * left * (3 - 2 * left), pace + 0.06)
 
       for (const p of particles) {
         const dx = pointer.x - p.x
@@ -97,9 +110,9 @@ export function AsmrBackground({ brightWithin, className }: { /** Id of the sect
         }
         p.vx = (p.vx + (p.homeX - p.x) * RETURN) * 0.95 + (Math.random() - 0.5) * 0.04
         p.vy = (p.vy + (p.homeY - p.y) * RETURN) * 0.95 + (Math.random() - 0.5) * 0.04
-        p.x += p.vx
-        p.y += p.vy
-        p.rotation += p.spin + (Math.abs(p.vx) + Math.abs(p.vy)) * 0.05
+        p.x += p.vx * pace
+        p.y += p.vy * pace
+        p.rotation += (p.spin + (Math.abs(p.vx) + Math.abs(p.vy)) * 0.05) * pace
       }
     }
 
@@ -136,16 +149,22 @@ export function AsmrBackground({ brightWithin, className }: { /** Id of the sect
         }
         draw(0.18)
       }
-      frame = requestAnimationFrame(loop)
+      frame = now < awakeUntil + FADE_MS ? requestAnimationFrame(loop) : 0
     }
 
     function restart() {
       cancelAnimationFrame(frame)
+      frame = 0
       if (motion.matches) draw(1)
       else if (!document.hidden) {
         previous = performance.now()
         frame = requestAnimationFrame(loop)
       }
+    }
+
+    function wake() {
+      awakeUntil = performance.now() + AWAKE_MS
+      if (!frame) restart()
     }
 
     function resize() {
@@ -169,12 +188,18 @@ export function AsmrBackground({ brightWithin, className }: { /** Id of the sect
       particles.length = Math.min(particles.length, count)
       while (particles.length < count) particles.push(createParticle(width, height))
       draw(1)
+      // Lets the still picture build back up to its usual brightness.
+      if (!frame && !motion.matches) {
+        awakeUntil = Math.max(awakeUntil, performance.now())
+        restart()
+      }
     }
 
     function onPointerMove(event: PointerEvent) {
       pointer.x = event.clientX
       pointer.y = event.clientY
       pointer.movedAt = performance.now()
+      if (!motion.matches) wake()
     }
 
     resize()
